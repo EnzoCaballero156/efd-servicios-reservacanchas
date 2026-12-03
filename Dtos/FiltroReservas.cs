@@ -1,0 +1,19 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace ReservaCanchas.Dtos;
+
+public class FiltroReservas
+{
+    public string? Nombre { get; set; }
+
+    public string? Codigo { get; set; }
+
+    [RegularExpression("^(fecha|codigo)$", ErrorMessage = "El orden debe ser 'fecha' o 'codigo'")]
+    public string? Orden { get; set; }
+
+    [Range(1, 1000, ErrorMessage = "La página debe ser 1 o mayor")]
+    public int Pagina { get; set; } = 1;
+
+    [Range(1, 50, ErrorMessage = "El tamaño de página debe estar entre 1 y 50")]
+    public int Tamano { get; set; } = 10;
+}
