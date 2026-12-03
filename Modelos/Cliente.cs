@@ -4,7 +4,7 @@ public class Cliente : Persona
 {
     public int Id { get; private set; }
     public string Codigo { get; private set; }
-    public string Correo { get; private set; } // añadido para hacer la creación y búsqueda por correo
+    public string Correo { get; private set; }
 
     public Cliente(string codigo, string correo, string dni, string nombre, string apellido, string telefono) : base(dni, nombre, apellido, telefono)
     {

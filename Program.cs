@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Identity; // agregado
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ReservaCanchas.Data;
 using ReservaCanchas.Repositorios;
@@ -19,16 +19,15 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
-// esto registra un gestor de usuarios el cual permitirá crearlos y validarlos
 builder.Services.AddIdentityCore<IdentityUser>(opciones =>
 {
-    opciones.Password.RequiredLength = 6; // longitud de la contraseña
-    opciones.Password.RequireNonAlphanumeric = false; // para no exigir caracteres especiales como $!%/.
-    opciones.Password.RequireUppercase = false; // para no exigir letras mayúsculas
-    opciones.User.RequireUniqueEmail = true; // que el correo sea único y que no se repita
+    opciones.Password.RequiredLength = 6;
+    opciones.Password.RequireNonAlphanumeric = false;
+    opciones.Password.RequireUppercase = false;
+    opciones.User.RequireUniqueEmail = true;
 })
-.AddRoles<IdentityRole>() // añadido, para registrar el gestor de roles en el sistema
-.AddEntityFrameworkStores<ApplicationDbContext>(); // indica donde guardar estos datos, que en este caso será en nuestra base de datos.
+.AddRoles<IdentityRole>()
+.AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddScoped<IRepositorioCancha, RepositorioCancha>();
 builder.Services.AddScoped<IRepositorioClientes, RepositorioClientes>();
@@ -37,27 +36,41 @@ builder.Services.AddScoped<IRepositorioReservas, RepositorioReservas>();
 builder.Services.AddScoped<ServicioCancha>();
 builder.Services.AddScoped<ServicioCliente>();
 builder.Services.AddScoped<ServicioReserva>();
-builder.Services.AddScoped<ServicioAuth>(); // registramos el servicio de autenticación
-builder.Services.AddScoped<ServicioToken>(); // registramos el servicio del token
+builder.Services.AddScoped<ServicioAuth>();
+builder.Services.AddScoped<ServicioToken>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(opciones =>
     {
-        opciones.TokenValidationParameters = new() // parametros de validación
+        opciones.TokenValidationParameters = new()
         {
-            ValidateIssuer = true, // activar validación de emisor
-            ValidIssuer = builder.Configuration["Jwt:Issuer"], // definir emisor válido
-            ValidateAudience = true, // activar validación de audiencia
-            ValidAudience = builder.Configuration["Jwt:Audience"], // definir audiencia válida
-            ValidateIssuerSigningKey = true, // verificar que la firma coincida con la clave
+            ValidateIssuer = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidateAudience = true,
+            ValidAudience = builder.Configuration["Jwt:Audience"],
+            ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"]!)
             ),
-            ClockSkew = TimeSpan.Zero // para que el token expire en el tiempo exacto que se asignó
+            ClockSkew = TimeSpan.Zero
         };
     });
 
-builder.Services.AddAuthorization(); // registra servicios que permiten manejar permisos, roles, usuarios
+builder.Services.AddAuthorization(); 
+ 
+string[] allowedOrigins = builder.Configuration 
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? [];
+
+builder.Services.AddCors(opciones =>
+{
+    opciones.AddPolicy("FrontendPermitido", politica =>
+    {
+        politica.WithOrigins(allowedOrigins)
+            .AllowAnyHeader() 
+            .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build(); 
 
@@ -65,7 +78,7 @@ using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     context.Database.Migrate();
-    await InicializadorSeguridad.EjecutarAsync(scope.ServiceProvider, app.Configuration); // añadido para ejecutar el inicializador de seguridad
+    await InicializadorSeguridad.EjecutarAsync(scope.ServiceProvider, app.Configuration); 
 }
 
 if (app.Environment.IsDevelopment())
@@ -77,9 +90,11 @@ app.UseMiddleware<ManejoErrores>();
 
 app.UseHttpsRedirection();
 
-app.UseAuthentication(); // para leer el token
+app.UseCors("FrontendPermitido");
 
-app.UseAuthorization(); // para permitir o no que el usuario acceda a una ruta específica
+app.UseAuthentication();
+
+app.UseAuthorization();
 
 app.MapControllers(); 
 

@@ -8,10 +8,10 @@ namespace ReservaCanchas.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize] // Authorize encima de la clase hace que todas las rutas estén protegidas.
+[Authorize]
 public class CanchasController(ServicioCancha servicio) : ControllerBase
 {
-    [AllowAnonymous] // AllowAnonymous define una ruta que puede ser accedida sin necesidad de un token
+    [AllowAnonymous]
     [HttpGet]
     public ActionResult<List<Cancha>> ListarTodos()
     {
@@ -25,9 +25,9 @@ public class CanchasController(ServicioCancha servicio) : ControllerBase
         return Ok(servicio.BuscarPorCodigo(codigo));
     }
 
-    [Authorize(Roles = Roles.Admin)] // protegido para que solo el admin pueda acceder a las rutas
+    [Authorize(Roles = Roles.Admin)]
     [HttpPost] 
-    public ActionResult<Cancha> Crear(CrearCanchaRequest request) // solo guiarse del ejm del profe para aplicar DTO
+    public ActionResult<Cancha> Crear(CrearCanchaRequest request)
     {
         var nuevaCancha = servicio.Crear(request);
         return Created($"api/canchas/{request.Codigo}", nuevaCancha);
@@ -35,7 +35,7 @@ public class CanchasController(ServicioCancha servicio) : ControllerBase
 
     [Authorize(Roles = Roles.Admin)]
     [HttpPut("{codigo}")]
-    public ActionResult<Cancha> Actualizar(string codigo, ActualizarCanchaRequest request) // solo guiarse del ejm del profe para aplicar DTO
+    public ActionResult<Cancha> Actualizar(string codigo, ActualizarCanchaRequest request)
     {
         return Ok(servicio.Actualizar(codigo, request));
     }

@@ -22,13 +22,13 @@ public class ReservaResponse
         Id = reserva.Id;
         Codigo = reserva.Codigo;
         CodCliente = reserva.Cliente.Codigo;
-        Cliente = $"{reserva.Cliente.Nombre} {reserva.Cliente.Apellido}"; // unir el nombre y el apellido del cliente en una sola cadena
+        Cliente = $"{reserva.Cliente.Nombre} {reserva.Cliente.Apellido}";
         CodCancha = reserva.Cancha.Codigo;
         Cancha = reserva.Cancha.Nombre;
         TipoCancha = reserva.Cancha.Tipo;
         Fecha = reserva.Fecha;
         HoraInicio = reserva.HoraInicio;
         Estado = reserva.Estado;
-        Precio = Math.Round(reserva.Precio, 2); // redondear a 2 decimales
+        Precio = Math.Round(reserva.Precio, 2);
     }
 }

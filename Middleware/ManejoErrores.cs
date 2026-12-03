@@ -36,10 +36,10 @@ public class ManejoErrores(RequestDelegate siguiente, ILogger<ManejoErrores> log
             status = 409;
             mensaje = ex.Message;
         }
-        else if (ex is CredencialesInvalidasException) // añadido
+        else if (ex is CredencialesInvalidasException)
         {
-            status = 401; // error: no autorizado
-            mensaje = ex.Message; // mensaje definido, en este caso, por defecto
+            status = 401;
+            mensaje = ex.Message;
         }
         else
         {

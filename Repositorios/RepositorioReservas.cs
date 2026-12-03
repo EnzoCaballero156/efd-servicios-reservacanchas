@@ -9,9 +9,9 @@ namespace ReservaCanchas.Repositorios
         public List<Reserva> ListarTodos()
         {
             return context.Reservas
-                .AsNoTracking() // desactivar rastreo de cambios en entidades
-                .Include(r => r.Cliente) // incluir los datos del atributo relacionado Cliente
-                .Include(r => r.Cancha) // incluir también datos del atributo relacionado Canchas
+                .AsNoTracking()
+                .Include(r => r.Cliente)
+                .Include(r => r.Cancha)
                 .ToList();
         }
 
@@ -75,7 +75,7 @@ namespace ReservaCanchas.Repositorios
                 .Include(r => r.Cancha)
                 .Skip((filtro.Pagina - 1) * filtro.Tamano)
                 .Take(filtro.Tamano)
-                .Select(r => new ReservaResponse(r)) // convertir datos a formato ReservaResponse (DTO)
+                .Select(r => new ReservaResponse(r))
                 .ToList();
 
             return new ResultadoPaginado<ReservaResponse>(datos, total, filtro.Pagina, filtro.Tamano);

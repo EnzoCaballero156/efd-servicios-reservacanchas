@@ -26,12 +26,12 @@ public class ReservasController(ServicioReserva servicio) : ControllerBase
         return Ok(servicio.BuscarPorCodigo(codigo));
     }
 
-    [Authorize(Roles = Roles.Cliente)] // solo el cliente puede reservar
+    [Authorize(Roles = Roles.Cliente)]
     [HttpPost]
     public ActionResult<ReservaResponse> Registrar(CrearReservaRequest request)
     {
-        string correo = User.FindFirstValue(ClaimTypes.Email)!; // añadido, sacamos el correo del token
-        var nuevaReserva = servicio.Crear(request, correo); // nuevo parámetro de correo
+        string correo = User.FindFirstValue(ClaimTypes.Email)!;
+        var nuevaReserva = servicio.Crear(request, correo);
         return Created($"api/reservas/{request.Codigo}", nuevaReserva);
     }
 

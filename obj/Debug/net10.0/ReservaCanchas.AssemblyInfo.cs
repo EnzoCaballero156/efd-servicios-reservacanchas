@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ReservaCanchas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+437dd52f3bc442c17aa9d2461cd7e21da1db6626")]
 [assembly: System.Reflection.AssemblyProductAttribute("ReservaCanchas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ReservaCanchas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

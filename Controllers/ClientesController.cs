@@ -11,21 +11,21 @@ namespace ReservaCanchas.Controllers;
 [Authorize]
 public class ClientesController(ServicioCliente servicio) : ControllerBase
 {
-    [AllowAnonymous]
+    [Authorize(Roles = Roles.Admin)]
     [HttpGet]
     public ActionResult<List<Cliente>> ListarTodos()
     {
         return Ok(servicio.ListarTodos());
     }
 
-    [AllowAnonymous]
+    [Authorize(Roles = Roles.Admin)]
     [HttpGet("{codigo}")]
     public ActionResult<Cliente> BuscarPorCodigo(string codigo)
     {
         return Ok(servicio.BuscarPorCodigo(codigo));
     }
 
-    [AllowAnonymous]
+    [Authorize(Roles = Roles.Admin)]
     [HttpGet("{codigo}/detalle")]
     public ActionResult<ClienteDetalleResponse> ObtenerDetalle(string codigo)
     {
@@ -55,7 +55,7 @@ public class ClientesController(ServicioCliente servicio) : ControllerBase
         return NoContent();
     }
 
-    [AllowAnonymous]
+    [Authorize(Roles = Roles.Admin)]
     [HttpGet("buscar")]
     public ActionResult<ResultadoPaginado<Cliente>> Buscar([FromQuery] FiltroClientes filtro)
     {

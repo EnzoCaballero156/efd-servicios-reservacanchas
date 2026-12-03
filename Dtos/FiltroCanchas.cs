@@ -8,7 +8,7 @@ public class FiltroCanchas
 
     public string? Codigo { get; set; }
 
-    [RegularExpression("^(nombre|codigo)$", ErrorMessage = "El orden debe ser 'nombre' o 'codigo'")] // valida que el campo de orden sea solamente rellenado con los valores "nombre" o "codigo".
+    [RegularExpression("^(nombre|codigo)$", ErrorMessage = "El orden debe ser 'nombre' o 'codigo'")]
     public string? Orden { get; set; }
 
     [Range(1, 1000, ErrorMessage = "La página debe ser 1 o mayor")]

@@ -3,7 +3,6 @@ using ReservaCanchas.Data;
 using ReservaCanchas.Modelos;
 using ReservaCanchas.Dtos;
 
-
 namespace ReservaCanchas.Repositorios
 {
     public class RepositorioClientes(ApplicationDbContext context) : IRepositorioClientes
@@ -21,10 +20,10 @@ namespace ReservaCanchas.Repositorios
                 .FirstOrDefault(cliente => cliente.Codigo == codigo);
         }
 
-        public Cliente? BuscarPorCorreo(string correo) // añadido para buscar por correo en el token
+        public Cliente? BuscarPorCorreo(string correo)
         {
             return context.Clientes
-                .FirstOrDefault(cliente => cliente.Correo == correo); // recordar que FirstOrDefault es: o devuelve el objeto o devuelve null si no lo encuentra
+                .FirstOrDefault(cliente => cliente.Correo == correo);
         }
 
         public void Agregar(Cliente cliente)
@@ -57,34 +56,32 @@ namespace ReservaCanchas.Repositorios
 
         public ResultadoPaginado<Cliente> Buscar(FiltroClientes filtro)
         {
-            IQueryable<Cliente> consulta = context.Clientes.AsNoTracking(); // crear la consulta sin rastrear cambios en las entidades
+            IQueryable<Cliente> consulta = context.Clientes.AsNoTracking();
 
-            if (string.IsNullOrWhiteSpace(filtro.Codigo) == false) // validar si el codigo no es nulo o no tiene espacios en blanco
+            if (string.IsNullOrWhiteSpace(filtro.Codigo) == false) 
             {
-                consulta = consulta.Where(c => EF.Functions.Like(c.Codigo, $"%{filtro.Codigo}%")); // buscar según el código ingresado
+                consulta = consulta.Where(c => EF.Functions.Like(c.Codigo, $"%{filtro.Codigo}%"));
             }
 
-            if (string.IsNullOrWhiteSpace(filtro.Nombre) == false) // validar lo mismo pero con el nombre
+            if (string.IsNullOrWhiteSpace(filtro.Nombre) == false)
             {
-                consulta = consulta.Where(c => EF.Functions.Like(c.Nombre, $"%{filtro.Nombre}%")); // buscar según el nombre ingresado
+                consulta = consulta.Where(c => EF.Functions.Like(c.Nombre, $"%{filtro.Nombre}%"));
             }
 
-            if (filtro.Orden == "codigo") // si el orden definido es por código, se ordena por código de forma descendente
+            if (filtro.Orden == "codigo")
             {
                 consulta = consulta.OrderByDescending(c => c.Codigo).ThenBy(c => c.Id);
             }
-            else // caso contrario, se ordena por nombre
+            else
             {
                 consulta = consulta.OrderBy(c => c.Nombre).ThenBy(c => c.Id);
             }
 
-            int total = consulta.Count(); // obtener numero total de datos encontrados
+            int total = consulta.Count();
             List<Cliente> datos = consulta
-                .Skip((filtro.Pagina - 1) * filtro.Tamano) // numero de saltos según página.
+                .Skip((filtro.Pagina - 1) * filtro.Tamano)
                 .Take(filtro.Tamano)
                 .ToList();
-
-            // Skip ejemplo: pagina = 1, tamaño = 5. 1 - 1 = 0, 0 * 5 = 0. no se saltará ningún dato pues es la primera pagina
 
             return new ResultadoPaginado<Cliente>(datos, total, filtro.Pagina, filtro.Tamano);
         }
