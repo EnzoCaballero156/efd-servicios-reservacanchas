@@ -1,4 +1,4 @@
-# API de reserva de canchas (Evaluación Parcial Definitiva)
+# API de reserva de canchas (Evaluación Final Definitiva)
 
 ## Integrantes
 - Enzo Gabriel Caballero Crisostomo
