@@ -61,19 +61,13 @@ La base de datos ya no se crea con `EnsureCreated()`. Ahora la estructura se man
 
 ---
 
-## Configuración inicial (usuario administrador y configuración del JWT anteriormente puestos en appsettings.json)
+## Configuración inicial (usuario administrador)
 
 Al iniciar, la API crea los roles `Admin` y `Cliente` y un usuario administrador si todavía no existe
-(`Data/InicializadorSeguridad.cs`). Las credenciales del administrador no están en el repositorio y la configuración del JWT no se ubican en appsettings.json, pues estos se guardan con **user-secrets**.
+(`Data/InicializadorSeguridad.cs`). Las credenciales del administrador no están en el repositorio, pues se guardan con **user-secrets**.
 
 ```bash
 dotnet user-secrets init
-
-dotnet user-secrets set "Jwt:SecretKey" "clavesecretagenerada"
-dotnet user-secrets set "Jwt:Issuer" "ReservaCanchasApi"
-dotnet user-secrets set "Jwt:Audience" "ReservaCanchasClientes"
-dotnet user-secrets set "Jwt:ExpirationTimeMinutes" 60
-
 dotnet user-secrets set "Admin:Correo" "admin@reservacanchas.com"
 dotnet user-secrets set "Admin:Contrasena" "admin1234"
 ```
